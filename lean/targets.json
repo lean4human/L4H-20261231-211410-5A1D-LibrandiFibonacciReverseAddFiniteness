@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261231-211410-5A1D-LibrandiFibonacciReverseAddFiniteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "314e55ce7b3fb6074ad328bd7142b21574c4997ef7ca8bdbb6bab42d101c4f4c",
+      "source": {
+        "revision": "2b9e109c13678e3f27e79ab823de35d049499485",
+        "path": "README.md",
+        "sha256": "bfe83ccdd9da2d8d5299aba2e1e40617596b4ce5346e370bbb3d8065eda407e0",
+        "authors": [
+          "Vincenzo Librandi"
+        ],
+        "locator": "Vincenzo Librandi, OEIS A382082, revision thirty nine, lines four and five, selection rule and finiteness conjecture.",
+        "prior_credit": "Vincenzo Librandi, OEIS A382082 revision 39, finiteness conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $F(0)=0$, $F(1)=1$ and $F(k+2)=F(k+1)+F(k)$ for $k\\ge0$. Write $R(x)$ for the integer obtained by reversing the decimal digits of $x$, discarding leading zeros and taking $R(0)=0$. Select a Fibonacci value $x=F(k)$ if $x+R(x)$ reads the same forwards and backwards in decimal. Count equal values only once.\n\nAre there only finitely many such Fibonacci values?",
+          "title": "Is the Fibonacci reverse-and-add palindrome sequence finite",
+          "value": "The unconditional translated-interval zero-density theorem is compatible with infinitely many isolated hits. The published reduction needs two additional moment bounds. The target asks for finiteness of the selected values, with no assumption about when the next one occurs."
+        },
+        "zh": {
+          "statement": "设 $F(0)=0$，$F(1)=1$，对 $k\\ge0$ 定义 $F(k+2)=F(k+1)+F(k)$。把 $x$ 的十进制数字倒序，去掉前导零，所得整数记为 $R(x)$，约定 $R(0)=0$。若 $x+R(x)$ 的十进制表示正读和反读相同，就选取斐波那契数 $x=F(k)$。相同的值只计一次。\n\n这样的斐波那契数是否只有有限多个？",
+          "title": "斐波那契数倒序相加得到回文的数是否有限",
+          "value": "确定固定筛选规则下入选值是否有限。"
+        }
+      }
+    }
+  }
 }
