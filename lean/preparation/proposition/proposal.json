@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "%N A382082 F(k) such that F(k) + (F(k) reversed) is a palindrome, where F(k) is a Fibonacci number.\n%C A382082 Conjecture: The sequence appears to be finite.",
+      "id": "finite",
+      "lean_fragment": "  {x : ℕ | (∃ k : ℕ, x = Nat.fib k) ∧ librandiTest x}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b9e109c13678e3f27e79ab823de35d049499485",
+  "reading": {
+    "en": {
+      "contribution": "The unconditional translated-interval zero-density theorem is compatible with infinitely many isolated hits. The published reduction needs two additional moment bounds. The target asks for finiteness of the selected values, with no assumption about when the next one occurs.",
+      "credit": "Vincenzo Librandi, OEIS A382082 revision 39, finiteness conjecture.",
+      "motivation": "Check the exact historical statement.",
+      "statement": "Let $F(0)=0$, $F(1)=1$ and $F(k+2)=F(k+1)+F(k)$ for $k\\ge0$. Write $R(x)$ for the integer obtained by reversing the decimal digits of $x$, discarding leading zeros and taking $R(0)=0$. Select a Fibonacci value $x=F(k)$ if $x+R(x)$ reads the same forwards and backwards in decimal. Count equal values only once.\n\nAre there only finitely many such Fibonacci values?",
+      "title": "Is the Fibonacci reverse-and-add palindrome sequence finite"
+    },
+    "zh": {
+      "contribution": "斐波那契数倒序相加得到回文的数是否有限",
+      "credit": "Vincenzo Librandi 在 OEIS A382082 第 39 版中提出的有限性猜想。",
+      "motivation": "固定原文陈述及其数值范围。",
+      "statement": "设 $F(0)=0$，$F(1)=1$，对 $k\\ge0$ 定义 $F(k+2)=F(k+1)+F(k)$。把 $x$ 的十进制数字倒序，去掉前导零，所得整数记为 $R(x)$，约定 $R(0)=0$。若 $x+R(x)$ 的十进制表示正读和反读相同，就选取斐波那契数 $x=F(k)$。相同的值只计一次。\n\n这样的斐波那契数是否只有有限多个？",
+      "title": "斐波那契数倒序相加得到回文的数是否有限"
+    }
+  },
+  "repository": "lean4human/L4H-20261231-211410-5A1D-LibrandiFibonacciReverseAddFiniteness",
+  "review_scope": {
+    "boundary_cases": "Zero qualifies. The value one occurs at two indices but is a single value. The indexed exclusion includes the endpoint three hundred thousand.",
+    "correspondence": {
+      "conclusion": "Is the Fibonacci reverse-and-add palindrome sequence finite",
+      "correspondence": "The predicate compares the digit list of the sum to its own reversal.",
+      "definitions": "The base-ten digit list is reversed once and decoded before adding.",
+      "hypotheses": "The indexed statement also requires that the value strictly exceed the last printed one.",
+      "reviewer": "site-review-OzSt6c8UWSqDctBHrcjOfL5Zg_4fQI8X8CV4ciAfAyk",
+      "scope": "The open claim ranges over all values. The finite assertion excludes further hits up to the historical index.",
+      "source_statement": "Vincenzo Librandi, OEIS A382082 revision 39, finiteness conjecture."
+    },
+    "dependencies": "Mathlib Fibonacci numbers, natural digit lists, base-ten digit decoding and finite sets.",
+    "domains": "Fibonacci values and nonnegative decimal integers.",
+    "nonvacuity": "Zero and the example one hundred forty-four both qualify, so the decimal predicate is realized.",
+    "preparer": "site-publication-2b9e109c13678e3f27e79ab823de35d049499485",
+    "reviewer": "site-review-OzSt6c8UWSqDctBHrcjOfL5Zg_4fQI8X8CV4ciAfAyk",
+    "source_sha256": "bfe83ccdd9da2d8d5299aba2e1e40617596b4ce5346e370bbb3d8065eda407e0",
+    "target_digest": "314e55ce7b3fb6074ad328bd7142b21574c4997ef7ca8bdbb6bab42d101c4f4c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincenzo Librandi"
+    ],
+    "locator": "Vincenzo Librandi, OEIS A382082, revision thirty nine, lines four and five, selection rule and finiteness conjecture.",
+    "path": "README.md",
+    "prior_credit": "Vincenzo Librandi, OEIS A382082 revision 39, finiteness conjecture.",
+    "revision": "2b9e109c13678e3f27e79ab823de35d049499485",
+    "sha256": "bfe83ccdd9da2d8d5299aba2e1e40617596b4ce5346e370bbb3d8065eda407e0"
+  },
+  "source_digest": "bfe83ccdd9da2d8d5299aba2e1e40617596b4ce5346e370bbb3d8065eda407e0",
+  "sources": {
+    "README.md": {
+      "sha256": "bfe83ccdd9da2d8d5299aba2e1e40617596b4ce5346e370bbb3d8065eda407e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\ndef librandiRev (x : ℕ) : ℕ := Nat.ofDigits 10 (Nat.digits 10 x).reverse\n\ndef librandiTest (x : ℕ) : Prop :=\n  let y := x + librandiRev x\n  (Nat.digits 10 y).reverse = Nat.digits 10 y\n\ndef wishpool_target_prop : Prop :=\n  {x : ℕ | (∃ k : ℕ, x = Nat.fib k) ∧ librandiTest x}.Finite\n",
+    "state": "preparing",
+    "target_digest": "314e55ce7b3fb6074ad328bd7142b21574c4997ef7ca8bdbb6bab42d101c4f4c"
+  },
+  "target_id": "proposition"
+}

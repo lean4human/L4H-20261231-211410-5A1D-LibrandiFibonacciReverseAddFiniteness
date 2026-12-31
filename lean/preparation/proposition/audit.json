@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is included because reversal and the sum leave it zero. The repeated one is one value.",
+      "clause": "finite",
+      "conclusion": "The conclusion is finiteness of exactly this set of selected values.",
+      "definitions": "It is a set of values defined by Fibonacci membership and one decimal reverse-and-add palindrome test.",
+      "dependencies": "The predicate uses the chosen Fibonacci convention and the complete reversal and palindrome definitions.",
+      "hypotheses": "The base is ten and the natural Fibonacci sequence includes zero.",
+      "nonvacuity": "The source example at 144 passes the test and gives an explicitly positive member.",
+      "quantifiers": "The set ranges over every natural value and permits any natural Fibonacci index witnessing it.",
+      "scope_and_credit": "The original OEIS finiteness proposal is credited to Vincenzo Librandi, and the conditional reduction has separate credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f24f6217fa28685082c9a416be37383f8bacb3eeb96d2d4ba095e15aca7060fc",
+  "repository": "lean4human/L4H-20261231-211410-5A1D-LibrandiFibonacciReverseAddFiniteness",
+  "reviewer_operation": "site-review-OzSt6c8UWSqDctBHrcjOfL5Zg_4fQI8X8CV4ciAfAyk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Name field gives decimal reversal, one addition and the palindrome predicate on Fibonacci values. The first Comment asks whether the resulting set is finite. The Lean proposition covers those four pieces together, including the zero endpoint and the duplicate one.",
+  "source_digest": "bfe83ccdd9da2d8d5299aba2e1e40617596b4ce5346e370bbb3d8065eda407e0",
+  "target_id": "proposition"
+}
